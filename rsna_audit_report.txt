@@ -1,0 +1,64 @@
+Root: C:\Users\Jay\Downloads\SP\rsna-pneumonia-detection-challenge
+
+=== LABEL FILES ===
+stage_2_train_labels.csv rows: 30227  | unique patientId: 26684
+stage_2_detailed_class_info.csv rows: 30227  | unique patientId: 26684
+Images with more than one distinct class: 0 (should be 0)
+
+Unique images per class (use for Table 3.3):
+class
+No Lung Opacity / Not Normal    11821
+Normal                           8851
+Lung Opacity                     6012
+
+Cross-check class vs Target (rows = class, cols = Target):
+Target                            0     1
+class                                    
+Lung Opacity                      0  6012
+No Lung Opacity / Not Normal  11821     0
+Normal                         8851     0
+
+Boxes total: 9555 | images with boxes: 6012 | max boxes on one image: 4
+
+=== DICOM FILES ===
+DICOM files in stage_2_train_images: 26684
+Labeled IDs without a DICOM: 0 | DICOMs without a label: 0
+
+=== ITEM 4: AGE AND VIEW ===
+Headers read: 26684 | read errors: 0
+
+Age parse status:
+age_note
+ok    26684
+
+Age (years): min 1.0 | median 49.0 | max 155.0
+>>> Under 18 years: 1276  | exactly <18 by class:
+class
+Normal                          462
+No Lung Opacity / Not Normal    429
+Lung Opacity                    385
+Implausible ages (>110): 5  -> ['148', '151', '153', '150', '155']
+Age units seen (raw suffixes): {'6': 2833, '5': 2789, '3': 2701, '8': 2699, '4': 2698, '0': 2664, '9': 2663, '2': 2639, '1': 2532, '7': 2466}
+
+ViewPosition counts (blank = missing):
+ViewPosition
+PA    14511
+AP    12173
+
+ViewPosition by class:
+ViewPosition                    AP    PA
+class                                   
+Lung Opacity                  4664  1348
+No Lung Opacity / Not Normal  5872  5949
+Normal                        1637  7214
+
+Sex counts:
+PatientSex
+M    15166
+F    11518
+
+Image size (Rows x Columns):
+1024 x 1024    26684
+
+PhotometricInterpretation: {'MONOCHROME2': 26684}  (MONOCHROME1 needs inversion, Section 3.4.1)
+Modality: {'CR': 26684} | BodyPartExamined: {'CHEST': 26684}

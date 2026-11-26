@@ -1,0 +1,69 @@
+Root: C:\Users\Jay\Downloads\SP\TBX11K\TBX11K
+
+=== ITEM 3: FILE COUNTS ===
+imgs/tb: 800 image files (recursive)
+imgs/health: 3800 image files (recursive)
+imgs/sick: 3800 image files (recursive)
+imgs/extra: 576 image files (recursive)
+imgs/test: 3302 image files (recursive)
+
+Images listed in each list file, by top folder:
+  TBX11K_train.txt: 6600 lines | {'tb': 600, 'health': 3000, 'sick': 3000} | missing on disk: 0
+  TBX11K_val.txt: 1800 lines | {'tb': 200, 'health': 800, 'sick': 800} | missing on disk: 0
+  TBX11K_trainval.txt: 8400 lines | {'tb': 800, 'health': 3800, 'sick': 3800} | missing on disk: 0
+  all_train.txt: 6888 lines | {'tb': 600, 'health': 3000, 'sick': 3000, 'extra': 288} | missing on disk: 0
+  all_val.txt: 2088 lines | {'tb': 200, 'health': 800, 'sick': 800, 'extra': 288} | missing on disk: 0
+  all_trainval.txt: 8976 lines | {'tb': 800, 'health': 3800, 'sick': 3800, 'extra': 576} | missing on disk: 0
+  all_test.txt: 3302 lines | {'test': 3302} | missing on disk: 0
+
+TBX11K_trainval = 8400 (expected 8,400). train+val == trainval: True; train/val overlap: 0
+LABELED PART (TBX11K_trainval) by folder: {'tb': 800, 'health': 3800, 'sick': 3800}   <- use for Table 3.3
+Cross-check: imgs/tb has 800 files; trainval lists 800 TB images; expected 800 for both.
+
+=== ITEMS 1 & 2: XML AUDIT ===
+XML files found: 800
+Image found for XML: 800; XMLs with no matching image: 0 []
+Folders the matched images live in: {'tb': 800}
+Actual image sizes: {(512, 512): 800}
+Most common XML-recorded sizes: [((2372, 2880), 102), ((2802, 2735), 65), ((2012, 2012), 46), ((1751, 2022), 12), ((1860, 2022), 11)] (distinct: 291)
+
+>>> ITEM 1  [N] files needing rescale (scale != 1.0): 800 of 800
+>>> ITEM 1b files where x and y scale factors differ by more than 0.01: 528 of 800  (paper says 528)
+>>> Boxes out of bounds or zero/negative size after rescale: 0 images []
+
+Object names found: {'ObsoletePulmonaryTuberculosis': 239, 'ActiveTuberculosis': 972}
+Total boxes: 1211
+Category counts (images): {'latent_only': 139, 'active_only': 630, 'active+latent': 30, 'no_boxes': 1}
+>>> ITEM 2  XML files with NO boxes: ['tb1199.xml']
+
+--- Full content of tb1199.xml ---
+<annotation>
+	<filename>tb1199</filename>
+	<segmented>0</segmented>
+	<size>
+		<width>2017</width>
+		<height>2008</height>
+	</size>
+</annotation>
+
+
+TB images in trainval list without an XML: 0 []
+XMLs not in trainval list: 0 []
+
+=== ITEM 6: imgs/extra ===
+  da+db: {'.png': 72, '.jpg': 104}
+  mc+shenzhen: {'.png': 400}
+Non-image files in extra (possible label/metadata files): []
+Lines starting with 'extra/' per list: {'TBX11K_train': 0, 'TBX11K_val': 0, 'TBX11K_trainval': 0, 'all_train': 288, 'all_val': 288, 'all_trainval': 576, 'all_test': 0}
+Note: labels for extra images are NOT in annotations/xml; check how the subfolders are named (e.g. tb vs health) and whether all_*.txt gives a label via the folder.
+
+=== ITEM 7: AGE / DEMOGRAPHIC METADATA SEARCH ===
+Distinct XML tags across all annotations: {'annotation': 800, 'filename': 800, 'segmented': 800, 'size': 800, 'width': 800, 'height': 800, 'object': 1211, 'name': 1211, 'pose': 1211, 'truncated': 1211, 'difficult': 1211, 'bndbox': 1211, 'xmin': 1211, 'ymin': 1211, 'xmax': 1211, 'ymax': 1211}
+XML tags that look age/sex-related: none
+COCO json image-entry keys: ['coco_url', 'date_captured', 'file_name', 'flickr_url', 'height', 'id', 'license', 'width']
+COCO keys that look age-related: none
+Image-header metadata keys across 8400 labeled images: none
+Age-like keys in image headers: none
+README mentions age/sex/gender: False
+
+If nothing above shows an age field, report: 'no age metadata found in the distributed files'.
